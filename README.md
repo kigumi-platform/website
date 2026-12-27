@@ -4,20 +4,29 @@ The site at https://kigumi.sadman.xyz. It runs on Cloudflare Workers.
 
 | Path | What is there |
 |---|---|
-| `public/` | The pages, served as they are |
+| `public/` | The start page, its images and fonts |
+| `docs/` | How the docs look. Their text is in the `kigumi` and `kigumi-plugins` repositories |
+| `tools/build.sh` | Builds everything into `dist/`, which is what gets served |
+| `tools/docs.py` | Joins the docs of both repositories under one menu |
+| `tools/page.mjs` | Writes the drawing and the sample config into the start page |
 | `src/modules.js` | Where each Go module is, for `go get` |
 | `test/` | Unit tests, and `go-get.sh`, which has Go fetch modules through the site |
 
 ## Work on it
 
-You need Node.js 22.19 or later and Go.
+You need Node.js 22.19 or later, Python 3.10 or later and Go, with `kigumi` and `kigumi-plugins` checked out next to this repository.
 
 ```sh
 npm ci
+npm run build   # into dist/; again after each change
 npm start       # http://127.0.0.1:8787
 npm test
 npm run go-get  # must print "go-get: ok"
 ```
+
+The docs pages are built from the checkouts as they are, so you can see a change to the docs before it is committed. `KIGUMI_DIR` and `KIGUMI_PLUGINS_DIR` name other folders. The build stops at a dead link, and at a menu section that has no place in the joint menu (`TABS` in `tools/docs.py`).
+
+To put the site online, run `npx wrangler deploy` after a build.
 
 ## Go modules
 

@@ -1,2 +1,7 @@
 node_modules/
 .wrangler/
+.venv/
+build/
+dist/
+__pycache__/
+build-from/

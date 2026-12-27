@@ -21,6 +21,13 @@ jobs:
         with: {go-version: stable, cache: false}
       # Node.js is on the runner.
       - run: npm ci
+      # The docs come from the code repositories.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {repository: kigumi-platform/kigumi, path: build-from/kigumi, token: "${{ secrets.KIGUMI_READ_TOKEN || github.token }}", persist-credentials: false}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {repository: kigumi-platform/kigumi-plugins, path: build-from/kigumi-plugins, token: "${{ secrets.KIGUMI_READ_TOKEN || github.token }}", persist-credentials: false}
+      - run: npm run build
+        env: {KIGUMI_DIR: build-from/kigumi, KIGUMI_PLUGINS_DIR: build-from/kigumi-plugins}
       - run: npm test
       - run: npm run go-get
       - run: npx wrangler deploy --dry-run

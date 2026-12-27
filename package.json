@@ -7,11 +7,13 @@
     "node": ">=22.19.0"
   },
   "scripts": {
+    "build": "tools/build.sh",
     "start": "wrangler dev",
     "test": "node --test 'test/*.test.js'",
     "go-get": "test/go-get.sh"
   },
   "devDependencies": {
+    "mermaid": "12.4.1",
     "wrangler": "4.177.0"
   }
 }

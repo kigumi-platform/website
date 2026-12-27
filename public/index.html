@@ -4,12 +4,230 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>kigumi</title>
-<meta name="description" content="A plugin-first internal developer platform.">
+<title>kigumi: a developer portal you put together from plugins</title>
+<meta name="description" content="A self-hosted developer portal: a service catalog, workflows, deployments, docs and access control, each one a plugin you can replace.">
+<meta property="og:title" content="kigumi">
+<meta property="og:description" content="A self-hosted developer portal that you put together from plugins.">
+<meta property="og:url" content="https://kigumi.sadman.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kigumi.sadman.xyz/images/share.png">
+<meta property="og:image:alt" content="kigumi: a developer portal you put together from plugins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kigumi.sadman.xyz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Light or dark as chosen here or in the docs, which keep it under this name.
+document.documentElement.className = "js";
+try {
+  const chosen = JSON.parse(localStorage.getItem("/docs/.__palette"));
+  if (chosen) document.documentElement.dataset.theme = chosen.index ? "dark" : "light";
+} catch {}
+</script>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" type="module"></script>
 </head>
 <body>
-<h1>kigumi</h1>
-<p>A plugin-first internal developer platform.</p>
-<p><a href="https://github.com/kigumi-platform">kigumi on GitHub</a></p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">kigumi</a>
+  <nav aria-label="Main">
+    <a href="/docs/">Docs</a>
+    <a href="/docs/plugins/">Plugins</a>
+    <a href="https://github.com/kigumi-platform">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero wrap">
+  <div class="say">
+    <h1>A developer portal you put together from plugins</h1>
+    <p class="lead">Your teams find every service and its owner, start workflows, follow deployments and read the docs in one place. You host it, and you choose every piece.</p>
+    <p class="go"><a class="button" href="#try">Try the demo</a> <a class="button plain" href="#build">Build your config</a></p>
+    <p class="status">Early development. APIs will change.</p>
+  </div>
+  <div class="joint">
+    <!-- joint -->
+<svg viewBox="-22 -160.5 497.7 377.3" role="img" aria-label="A beam named kigumi core with four plugins slotted into it: auth-oidc, catalog, workflow-dagu, notify-email">
+<path class="shade" d="M-12.5 25.2L87.3 -32.4L448.9 176.4L349.2 234Z"/>
+<path class="beam-top" d="M0 -34.2L71.7 -75.6L433.4 133.2L361.7 174.6Z"/><path class="beam-front" d="M0 0L0 -34.2L361.7 174.6L361.7 208.8Z"/><path class="beam-side" d="M361.7 208.8L361.7 174.6L433.4 133.2L433.4 167.4Z"/>
+<path class="beam-top" d="M0 -68.4L71.7 -109.8L107.6 -89.1L35.9 -47.7Z"/><path class="beam-front" d="M0 -34.2L0 -68.4L35.9 -47.7L35.9 -13.5Z"/><path class="beam-side" d="M35.9 -13.5L35.9 -47.7L107.6 -89.1L107.6 -54.9Z"/>
+<g class="piece" data-slot="0" style="--i:0"><path class="piece-top" d="M-10.9 -36.9L182.4 -148.5L224.5 -124.2L31.2 -12.6Z"/><path class="piece-front" d="M-10.9 13.5L-10.9 -36.9L31.2 -12.6L31.2 37.8Z"/><path class="piece-side" d="M31.2 37.8L31.2 -12.6L224.5 -124.2L224.5 -73.8Z"/><path class="grain" d="M-0.3 -38L177.4 -140.6"/><path class="grain" d="M20.3 -44.1L160.6 -125.1"/><path class="grain" d="M63.9 -36.9L166.8 -96.3"/><text transform="matrix(0.8699999999999999 -.5 0.8699999999999999 .5 27.8 -27.2)">auth-oidc</text></g>
+<path class="beam-top" d="M77.9 -23.4L149.6 -64.8L188.6 -42.3L116.9 -0.9Z"/><path class="beam-front" d="M77.9 10.8L77.9 -23.4L116.9 -0.9L116.9 33.3Z"/><path class="beam-side" d="M116.9 33.3L116.9 -0.9L188.6 -42.3L188.6 -8.1Z"/>
+<g class="piece" data-slot="1" style="--i:1"><path class="piece-top" d="M70.1 9.9L263.4 -101.7L305.5 -77.4L112.2 34.2Z"/><path class="piece-front" d="M70.1 60.3L70.1 9.9L112.2 34.2L112.2 84.6Z"/><path class="piece-side" d="M112.2 84.6L112.2 34.2L305.5 -77.4L305.5 -27Z"/><path class="grain" d="M80.7 8.8L258.5 -93.8"/><path class="grain" d="M101.3 2.7L241.6 -78.3"/><path class="grain" d="M145 9.9L247.9 -49.5"/><text transform="matrix(0.8699999999999999 -.5 0.8699999999999999 .5 108.8 19.6)">catalog</text></g>
+<path class="beam-top" d="M159 23.4L230.7 -18L269.7 4.5L198 45.9Z"/><path class="beam-front" d="M159 57.6L159 23.4L198 45.9L198 80.1Z"/><path class="beam-side" d="M198 80.1L198 45.9L269.7 4.5L269.7 38.7Z"/>
+<g class="piece" data-slot="2" style="--i:2"><path class="piece-top" d="M151.2 56.7L344.5 -54.9L386.6 -30.6L193.3 81Z"/><path class="piece-front" d="M151.2 107.1L151.2 56.7L193.3 81L193.3 131.4Z"/><path class="piece-side" d="M193.3 131.4L193.3 81L386.6 -30.6L386.6 19.8Z"/><path class="grain" d="M161.8 55.6L339.5 -47"/><path class="grain" d="M182.4 49.5L322.7 -31.5"/><path class="grain" d="M226 56.7L328.9 -2.7"/><text transform="matrix(0.8699999999999999 -.5 0.8699999999999999 .5 189.9 66.4)">workflow-dagu</text></g>
+<path class="beam-top" d="M240.1 70.2L311.8 28.8L350.7 51.3L279 92.7Z"/><path class="beam-front" d="M240.1 104.4L240.1 70.2L279 92.7L279 126.9Z"/><path class="beam-side" d="M279 126.9L279 92.7L350.7 51.3L350.7 85.5Z"/>
+<g class="piece" data-slot="3" style="--i:3"><path class="piece-top" d="M232.3 103.5L425.6 -8.1L467.7 16.2L274.4 127.8Z"/><path class="piece-front" d="M232.3 153.9L232.3 103.5L274.4 127.8L274.4 178.2Z"/><path class="piece-side" d="M274.4 178.2L274.4 127.8L467.7 16.2L467.7 66.6Z"/><path class="grain" d="M242.9 102.4L420.6 -0.2"/><path class="grain" d="M263.4 96.3L403.7 15.3"/><path class="grain" d="M307.1 103.5L410 44.1"/><text transform="matrix(0.8699999999999999 -.5 0.8699999999999999 .5 271 113.2)">notify-email</text></g>
+<path class="beam-top" d="M321.1 117L392.8 75.6L433.4 99L361.7 140.4Z"/><path class="beam-front" d="M321.1 151.2L321.1 117L361.7 140.4L361.7 174.6Z"/><path class="beam-side" d="M361.7 174.6L361.7 140.4L433.4 99L433.4 133.2Z"/>
+<text class="core" transform="matrix(.87 -.5 0 1 370.1 165.1)">kigumi</text>
+<text class="core" transform="matrix(.87 -.5 0 1 370.1 187.4)">core</text>
+</svg>
+<!-- /joint -->
+    <div class="swap">
+    <p class="hint">Swap a plugin</p>
+    <ul id="swap">
+      <li data-slot="0" data-other="auth-basic"><span>Sign-in</span> <code>auth-oidc</code></li>
+      <li data-slot="1" data-other="your-catalog"><span>Catalog</span> <code>catalog</code></li>
+      <li data-slot="2" data-other="your-engine"><span>Workflow engine</span> <code>workflow-dagu</code></li>
+      <li data-slot="3" data-other="notify-webhook"><span>Notifications</span> <code>notify-email</code></li>
+    </ul>
+    </div>
+    <p class="key">Light wood is a plugin that comes with kigumi. Dark wood is one you write.</p>
+  </div>
+</section>
+
+<section class="wrap word">
+  <p><span lang="ja">木組み</span> <i>Kigumi</i> is Japanese wood joinery: pieces that hold together by their shape, without nails or glue. Here the beam is a small core. It runs the plugins, routes requests to them and tells them who is asking. Everything else is a piece you can lift out.</p>
+</section>
+
+<section class="wrap shows" id="tour" aria-label="Pages of a portal">
+  <figure class="shot wide" data-tab="Service pages">
+    <picture>
+      <source srcset="/images/service-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="/images/service-light.webp" width="1800" height="1125" alt="The page of a service named receipts, with tabs for its instances, deployments, dependencies, workflows, runs and docs.">
+    </picture>
+    <figcaption><strong>One page for each service.</strong> Its deployments, dependencies, workflows and docs. Plugins add the tabs.</figcaption>
+  </figure>
+  <figure class="shot" data-tab="Workflows">
+    <picture>
+      <source srcset="/images/workflows-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="/images/workflows-light.webp" width="1800" height="1125" loading="lazy" alt="A page of workflows, such as Create a service, Add a cache and Request access.">
+    </picture>
+    <figcaption><strong>Teams help themselves.</strong> A form starts a run on the workflow engine you already have.</figcaption>
+  </figure>
+  <figure class="shot" data-tab="Calendar">
+    <picture>
+      <source srcset="/images/calendar-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="/images/calendar-light.webp" width="1800" height="1125" loading="lazy" alt="A month in the calendar, with maintenance, a holiday and a year-end change freeze.">
+    </picture>
+    <figcaption><strong>Everyone sees the freeze coming.</strong> Maintenance, holidays and freezes in one calendar.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <h2>What the plugins do</h2>
+  <dl class="does">
+    <div><dt><a href="/docs/plugins/catalog/">Find things</a></dt><dd>A catalog of services, APIs, teams and people, read from files in git.</dd></div>
+    <div><dt><a href="/docs/plugins/workflows/">Run workflows</a></dt><dd>Forms, checks and approvals, with live logs on the service's page.</dd></div>
+    <div><dt><a href="/docs/plugins/deployments/">Follow deployments</a></dt><dd>Which version runs in each environment, and what changed.</dd></div>
+    <div><dt><a href="/docs/plugins/docs/">Read the docs</a></dt><dd>Next to the service they describe, with API docs you can call.</dd></div>
+    <div><dt><a href="/docs/plugins/permission-rbac/">Control access</a></dt><dd>Single sign-on, API tokens and roles. What no rule allows is denied.</dd></div>
+    <div><dt><a href="/docs/plugins/audit/">Know who did what</a></dt><dd>A signed audit trail you can search, export and send to a SIEM.</dd></div>
+  </dl>
+  <p class="more"><a href="/docs/plugins/">See every plugin</a></p>
+</section>
+
+<section class="wrap build" id="build">
+  <h2>Pick your plugins, get your portal</h2>
+  <p class="lead">kigumi is one Go program and one YAML file. Adding a plugin adds a few lines, and there is nothing to compile.</p>
+  <form id="pick">
+    <fieldset>
+      <legend>People sign in with</legend>
+      <label><input type="radio" name="auth" value="oidc" checked><span>Single sign-on<small>auth-oidc</small></span></label>
+      <label><input type="radio" name="auth" value="basic"><span>Passwords<small>auth-basic</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend>The catalog reads</legend>
+      <label><input type="radio" name="from" value="git" checked><span>A git repository<small>catalog-source-git</small></span></label>
+      <label><input type="radio" name="from" value="fs"><span>A folder<small>catalog-source-fs</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend>And add</legend>
+      <label><input type="checkbox" name="with" value="workflows" checked><span>Workflows<small>workflows, workflow-dagu</small></span></label>
+      <label><input type="checkbox" name="with" value="email"><span>Notifications by email<small>notifications, notify-email</small></span></label>
+      <label><input type="checkbox" name="with" value="apis"><span>API docs<small>catalog-api-docs</small></span></label>
+      <label><input type="checkbox" name="with" value="calendar"><span>Calendar<small>calendar</small></span></label>
+      <label><input type="checkbox" name="with" value="audit"><span>Audit trail<small>audit</small></span></label>
+    </fieldset>
+  </form>
+  <div class="yaml">
+    <div class="yaml-bar"><span>kigumi.yml</span><span id="count" role="status"></span></div>
+<pre tabindex="0" aria-label="Your kigumi.yml"><code id="yaml"><!-- yaml -->apiVersion: kigumi/v1
+
+server:
+  baseUrl: https://idp.example.com
+
+auth:
+  users: catalog
+
+plugins:
+  - name: ui-shell
+    run: ./kigumi-plugins/ui-shell/bin/ui-shell
+  - name: auth-oidc
+    run: ./kigumi-plugins/auth-oidc/bin/auth-oidc
+    trustRoot: true
+    config:
+      issuer: https://sso.example.com/realms/acme
+      clientId: kigumi
+      clientSecretFile: /etc/kigumi/oidc-client-secret
+  - name: permission-rbac
+    run: ./kigumi-plugins/permission-rbac/bin/permission-rbac
+    trustRoot: true
+    config:
+      sources:
+        - files: {dir: /etc/kigumi/policies}
+  - name: catalog
+    run: ./kigumi-plugins/catalog/bin/catalog
+    trustRoot: true
+  - name: catalog-source-git
+    run: ./kigumi-plugins/catalog-source-git/bin/catalog-source-git
+    config:
+      url: https://git.example.com/platform/catalog.git
+  - name: workflows
+    run: ./kigumi-plugins/workflows/bin/workflows
+  - name: workflow-dagu
+    run: ./kigumi-plugins/workflow-dagu/bin/workflow-dagu
+    config:
+      url: https://dagu.example.com
+      tokenFile: /etc/kigumi/dagu-token
+<!-- /yaml --></code></pre>
+  </div>
+  <p class="more"><a href="/docs/getting-started/">Set it up step by step</a> <a href="/docs/plugin-development/">Write a plugin in any language</a></p>
+</section>
+
+<section class="wrap prod">
+  <h2>Made to run in production</h2>
+  <dl>
+    <div><dt><a href="/docs/kubernetes/">Kubernetes</a></dt><dd>One Helm chart for core and the plugins you choose. Compose and plain programs work too.</dd></div>
+    <div><dt><a href="/docs/operations/high-availability/">High availability</a></dt><dd>Run several replicas of core and plugins, with PostgreSQL behind them.</dd></div>
+    <div><dt><a href="/docs/observability/">Observability</a></dt><dd>Metrics, logs and traces from core and every plugin, in the tools you use already.</dd></div>
+    <div><dt><a href="/docs/architecture/#security-model">Security</a></dt><dd>Each request carries a signed identity. If a permission can't be checked, the answer is no.</dd></div>
+    <div><dt><a href="/docs/plugins/catalog/">Coming from Backstage</a></dt><dd>Your <code>catalog-info.yaml</code> files work as they are.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap">
+  <h2>How it compares</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison">
+  <table>
+    <thead><tr><th scope="col">Portal</th><th scope="col">What it is</th><th scope="col">How kigumi differs</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Backstage</th><td>Plugin-based portal in Node.js and React</td><td>Backstage's catalog is part of its core, and you build and upgrade frontend and backend together. In kigumi the catalog is a plugin too, and each plugin upgrades alone.</td></tr>
+    <tr><th scope="row">OpenChoreo</th><td>Kubernetes-native platform in Go</td><td>OpenChoreo brings its own way of running things. kigumi connects to what you run already.</td></tr>
+    <tr><th scope="row">Port, Cortex, OpsLevel</th><td>Hosted portals</td><td>You host kigumi yourself, and you can replace any part of it.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap try" id="try">
+  <div>
+    <h2>Try it on your machine</h2>
+    <p>The demo has every plugin, sample data and test users. You need Go, git and curl. The first run takes a few minutes.</p>
+    <p>Open <code>http://127.0.0.1:8080</code> and sign in as <code>alice</code> with the password <code>alicepass</code>.</p>
+    <p class="more"><a href="/docs/examples/demo/">Demo guide</a> <a href="/docs/kubernetes/">Run it on Kubernetes</a></p>
+  </div>
+<pre tabindex="0" aria-label="Commands that start the demo"><code>git clone https://kigumi.sadman.xyz/kigumi
+git clone https://kigumi.sadman.xyz/kigumi-plugins
+cd kigumi
+make demo</code></pre>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>kigumi is open source under the Apache License 2.0.</p>
+  <nav aria-label="Footer"><a href="/docs/">Docs</a> <a href="/docs/security/">Security</a> <a href="/docs/contributing/">Contributing</a> <a href="https://github.com/kigumi-platform">GitHub</a></nav>
+</footer>
 </body>
 </html>

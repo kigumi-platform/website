@@ -1,0 +1,60 @@
+// Writes the kigumi.yml for the plugins someone picks on the start page.
+// test/compose.test.js runs kigumi validate on every combination.
+const run = (name) => `  - name: ${name}\n    run: ./kigumi-plugins/${name}/bin/${name}\n`;
+
+const signIn = {
+  oidc: run("auth-oidc") + `    trustRoot: true
+    config:
+      issuer: https://sso.example.com/realms/acme
+      clientId: kigumi
+      clientSecretFile: /etc/kigumi/oidc-client-secret
+`,
+  basic: run("auth-basic") + `    trustRoot: true
+`,
+};
+const source = {
+  git: run("catalog-source-git") + `    config:
+      url: https://git.example.com/platform/catalog.git
+`,
+  fs: run("catalog-source-fs") + `    config:
+      path: /srv/catalog
+`,
+};
+const extras = {
+  workflows: run("workflows") + run("workflow-dagu") + `    config:
+      url: https://dagu.example.com
+      tokenFile: /etc/kigumi/dagu-token
+`,
+  email: run("notifications") + run("notify-email") + `    config:
+      from: kigumi <kigumi@example.com>
+      smtp:
+        host: smtp.example.com
+        username: kigumi
+        passwordFile: /etc/kigumi/smtp-password
+`,
+  apis: run("catalog-api-docs"),
+  calendar: run("calendar"),
+  audit: run("audit"),
+};
+
+export const signIns = Object.keys(signIn);
+export const sources = Object.keys(source);
+export const extraNames = Object.keys(extras);
+
+export function compose({ auth, from, with: picked }) {
+  return `apiVersion: kigumi/v1
+
+server:
+  baseUrl: https://idp.example.com
+
+auth:
+  users: catalog
+${picked.includes("audit") ? "\naudit:\n  sinks:\n    - plugin: audit\n" : ""}
+plugins:
+${run("ui-shell")}${signIn[auth]}${run("permission-rbac")}    trustRoot: true
+    config:
+      sources:
+        - files: {dir: /etc/kigumi/policies}
+${run("catalog")}    trustRoot: true
+${source[from]}${extraNames.filter((n) => picked.includes(n)).map((n) => extras[n]).join("")}`;
+}

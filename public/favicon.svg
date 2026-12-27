@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A K made of two pieces: a post with a dovetail slot, and a brace whose tail fits it. -->
+  <path fill="#2f63d8" d="M4 4.5A1.5 1.5 0 0 1 5.500 3h6A1.5 1.5 0 0 1 13 4.500V12L7.500 10v12L13 20v7.500a1.500 1.500 0 0 1-1.500 1.500h-6A1.500 1.500 0 0 1 4 27.500Z"/>
+  <path fill="#e0a458" d="M8.700 11.700 14.200 13.700 21 3h8L20.600 16 29 29h-8L14.200 18.300 8.700 20.300Z"/>
+</svg>

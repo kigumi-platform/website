@@ -5,9 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Page not found - kigumi</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+// Light or dark as chosen here or in the docs, which keep it under this name.
+document.documentElement.className = "js";
+try {
+  const chosen = JSON.parse(localStorage.getItem("/docs/.__palette"));
+  if (chosen) document.documentElement.dataset.theme = chosen.index ? "dark" : "light";
+} catch {}
+</script>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<header class="top"><div class="bar wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">kigumi</a></div></header>
+<main class="wrap"><section>
 <h1>Page not found</h1>
-<p><a href="/">Go to the start page</a></p>
+<p class="lead">The page may have moved. The docs have a search.</p>
+<p class="go"><a class="button" href="/docs/">Open the docs</a> <a class="button plain" href="/">Start page</a></p>
+</section></main>
 </body>
 </html>
