@@ -7,6 +7,7 @@ configuration with one menu made from both repositories' mkdocs.yml.
 
 Usage: tools/docs.py KIGUMI_DIR PLUGINS_DIR
 """
+import os
 import posixpath
 import re
 import shutil
@@ -19,6 +20,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build"
 GITHUB = "https://github.com/kigumi-platform"
+# What the docs are of: links to files lead to it. "Edit" leads to main.
+REF = os.environ.get("KIGUMI_REF") or "main"
 SITE = "https://kigumi.sadman.xyz"
 
 # Each top-level entry of the two menus goes in one of these tabs. An entry
@@ -173,9 +176,9 @@ class Book:
             if (name, page) in self.pages:
                 return self.relative(repo, source, self.pages[name, page]) + mark + anchor
         if inside in self.files[name]:
-            return f"{GITHUB}/{name}/blob/main/{inside}{mark}{anchor}"
+            return f"{GITHUB}/{name}/blob/{REF}/{inside}{mark}{anchor}"
         if not inside or any(f.startswith(inside.rstrip("/") + "/") for f in self.files[name]):
-            return f"{GITHUB}/{name}/tree/main/{inside}".rstrip("/")
+            return f"{GITHUB}/{name}/tree/{REF}/{inside}".rstrip("/")
         self.problems.append(f"{repo}/{source}: {target} is not there")
         return target
 

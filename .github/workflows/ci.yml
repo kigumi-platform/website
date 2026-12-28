@@ -1,6 +1,8 @@
 # Checks every pull request and every change on main, and puts main online.
-# Once a day it does the same with what is there already: the docs come from
-# kigumi's repositories, and the configs the start page writes depend on them.
+# Once a day it does the same with what is there already: the docs and the
+# configs the start page writes come from kigumi's newest release, and a
+# release doesn't start this. The time is any, off the full hour, when GitHub
+# is busy.
 name: CI
 on:
   pull_request:
@@ -24,12 +26,20 @@ jobs:
         with: {go-version: stable, cache: false}
       # Node.js is on the runner.
       - run: npm ci
-      # The docs come from the code repositories.
+      # The docs come from the code repositories, as they were released: nobody
+      # can install what is only on main.
+      - id: release
+        run: |
+          version=$(node tools/release.js)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "The docs are of $version" >> "$GITHUB_STEP_SUMMARY"
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: kigumi-platform/kigumi, path: build-from/kigumi, persist-credentials: false}
+        with: {repository: kigumi-platform/kigumi, ref: "refs/tags/${{ steps.release.outputs.version }}", path: build-from/kigumi, persist-credentials: false}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: kigumi-platform/kigumi-plugins, path: build-from/kigumi-plugins, persist-credentials: false}
+        with: {repository: kigumi-platform/kigumi-plugins, ref: "refs/tags/${{ steps.release.outputs.version }}", path: build-from/kigumi-plugins, persist-credentials: false}
       - run: npm run build
+        env: {KIGUMI_REF: "${{ steps.release.outputs.version }}"}
       # The tests run them.
       - run: make -C build-from/kigumi build && make -C build-from/kigumi-plugins -j4 build
       - run: npm test

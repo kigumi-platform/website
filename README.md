@@ -9,6 +9,7 @@ The site at https://kigumi.sadman.xyz. It runs on Cloudflare Workers.
 | `tools/build.sh` | Builds everything into `dist/`, which is what gets served |
 | `tools/docs.py` | Joins the docs of both repositories under one menu |
 | `tools/page.mjs` | Writes the drawing and the sample config into the start page |
+| `tools/release.js` | Finds the release the site online is about |
 | `src/modules.js` | Where each Go module is, for `go get` |
 | `test/` | Unit tests, and `go-get.sh`, which has Go fetch modules through the site |
 
@@ -28,14 +29,16 @@ The docs pages are built from the checkouts as they are, so you can see a change
 
 ## Put it online
 
-GitHub does this after the tests pass on `main`, and once a day for changes to the docs. To do it at once, such as after a release of kigumi, run the CI workflow on `main` from the Actions tab.
+GitHub does this after the tests pass on `main`, and once a day.
+
+The docs online are those of the newest release that `kigumi` and `kigumi-plugins` both have, so they only show what people can install. A change to the docs is online after the next release. To put a release online at once, run the CI workflow on `main` from the Actions tab.
 
 The environment `production` on GitHub has what it needs:
 
 - **`CLOUDFLARE_API_TOKEN`,** a secret: a Cloudflare API token with Workers Scripts: Edit for the account, and Workers Routes: Edit for the domain.
 - **`CLOUDFLARE_ACCOUNT_ID`,** a variable: the account's ID.
 
-From your own computer, `npx wrangler deploy` after a build does the same.
+`npx wrangler deploy` from your own computer puts your last build online. Its docs are those of your checkouts, not of a release.
 
 ## Go modules
 
