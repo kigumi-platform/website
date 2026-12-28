@@ -1,8 +1,10 @@
-# Checks every pull request and every change on main.
+# Checks every pull request and every change on main, and once a week what is
+# there already: the docs and the configs the start page writes depend on kigumi.
 name: CI
 on:
   pull_request:
   push: {branches: [main]}
+  schedule: [{cron: "17 5 * * 1"}]
   workflow_dispatch:
 permissions: {contents: read}
 concurrency:
@@ -12,8 +14,8 @@ jobs:
   test:
     name: Tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env: {WRANGLER_SEND_METRICS: "false"}
+    timeout-minutes: 20
+    env: {WRANGLER_SEND_METRICS: "false", KIGUMI_DIR: build-from/kigumi, KIGUMI_PLUGINS_DIR: build-from/kigumi-plugins}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
@@ -23,11 +25,12 @@ jobs:
       - run: npm ci
       # The docs come from the code repositories.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: kigumi-platform/kigumi, path: build-from/kigumi, token: "${{ secrets.KIGUMI_READ_TOKEN || github.token }}", persist-credentials: false}
+        with: {repository: kigumi-platform/kigumi, path: build-from/kigumi, persist-credentials: false}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: kigumi-platform/kigumi-plugins, path: build-from/kigumi-plugins, token: "${{ secrets.KIGUMI_READ_TOKEN || github.token }}", persist-credentials: false}
+        with: {repository: kigumi-platform/kigumi-plugins, path: build-from/kigumi-plugins, persist-credentials: false}
       - run: npm run build
-        env: {KIGUMI_DIR: build-from/kigumi, KIGUMI_PLUGINS_DIR: build-from/kigumi-plugins}
+      # The tests run them.
+      - run: make -C build-from/kigumi build && make -C build-from/kigumi-plugins -j4 build
       - run: npm test
       - run: npm run go-get
       - run: npx wrangler deploy --dry-run

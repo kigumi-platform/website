@@ -19,11 +19,11 @@ test("the page offers every choice, and starts with the one it shows", () => {
   assert.equal(shown, compose({ auth: checked("auth")[0], from: checked("from")[0], with: checked("with") }), "run node tools/page.mjs");
 });
 
-// Needs kigumi and the plugins built: make build in both repositories.
+// Needs kigumi and the plugins built: make build in both repositories. CI never skips it.
 const kigumi = resolve(process.env.KIGUMI_DIR ?? "../kigumi", "bin/kigumi");
 const plugins = resolve(process.env.KIGUMI_PLUGINS_DIR ?? "../kigumi-plugins");
 const built = existsSync(kigumi) && existsSync(join(plugins, "catalog/bin/plugin.yml"));
-test("kigumi accepts every config the page can write", { skip: !built && "kigumi is not built" }, async (t) => {
+test("kigumi accepts every config the page can write", { skip: !process.env.CI && !built && "kigumi is not built" }, async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "compose-"));
   t.after(() => rmSync(dir, { recursive: true }));
   symlinkSync(plugins, join(dir, "kigumi-plugins"));
@@ -36,7 +36,7 @@ test("kigumi accepts every config the page can write", { skip: !built && "kigumi
       const n = next++;
       const file = join(dir, `${n}.yml`);
       writeFileSync(file, compose(choices[n]));
-      await promisify(execFile)(kigumi, ["validate", "-c", file]).catch((err) => assert.fail(`${JSON.stringify(choices[n])}: ${err.stderr}`));
+      await promisify(execFile)(kigumi, ["validate", "-c", file]).catch((err) => assert.fail(`${JSON.stringify(choices[n])}: ${err.stderr || err.message}`));
     }
   };
   // Half the processors: each check starts the plugins' programs.
