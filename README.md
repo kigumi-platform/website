@@ -26,7 +26,16 @@ npm run go-get  # must print "go-get: ok"
 
 The docs pages are built from the checkouts as they are, so you can see a change to the docs before it is committed. `KIGUMI_DIR` and `KIGUMI_PLUGINS_DIR` name other folders. The build stops at a dead link, and at a menu section that has no place in the joint menu (`TABS` in `tools/docs.py`).
 
-To put the site online, run `npx wrangler deploy` after a build.
+## Put it online
+
+GitHub does this after the tests pass on `main`, and once a day for changes to the docs. To do it at once, such as after a release of kigumi, run the CI workflow on `main` from the Actions tab.
+
+The environment `production` on GitHub has what it needs:
+
+- **`CLOUDFLARE_API_TOKEN`,** a secret: a Cloudflare API token with Workers Scripts: Edit for the account, and Workers Routes: Edit for the domain.
+- **`CLOUDFLARE_ACCOUNT_ID`,** a variable: the account's ID.
+
+From your own computer, `npx wrangler deploy` after a build does the same.
 
 ## Go modules
 
