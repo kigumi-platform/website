@@ -119,6 +119,8 @@ html:not(.js) .key { display: none; }
 
 .try { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: center; }
 .try p { max-width: 34em; }
+.commands p { margin: 0 0 .5rem; }
+.commands p:not(:first-child) { margin-top: 1.5rem; }
 pre { margin: 0; background: var(--code); color: var(--code-ink); border-radius: 12px; padding: 1.4rem 1.6rem; overflow-x: auto; font: .9rem/1.65 var(--mono); }
 pre code { font-size: 1em; }
 pre i { font-style: normal; color: var(--code-key); }

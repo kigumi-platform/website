@@ -44,7 +44,7 @@ try {
     <h1>A developer portal you put together from plugins</h1>
     <p class="lead">Your teams find every service and its owner, start workflows, follow deployments and read the docs in one place. You host it, and you choose every piece.</p>
     <p class="go"><a class="button" href="#try">Try the demo</a> <a class="button plain" href="#build">Build your config</a></p>
-    <p class="status">Early development. APIs will change.</p>
+    <p class="status">Alpha release. APIs will change.</p>
   </div>
   <div class="joint">
     <!-- joint -->
@@ -153,31 +153,31 @@ auth:
 
 plugins:
   - name: ui-shell
-    run: ./kigumi-plugins/ui-shell/bin/ui-shell
+    run: bin/ui-shell
   - name: auth-oidc
-    run: ./kigumi-plugins/auth-oidc/bin/auth-oidc
+    run: bin/auth-oidc
     trustRoot: true
     config:
       issuer: https://sso.example.com/realms/acme
       clientId: kigumi
       clientSecretFile: /etc/kigumi/oidc-client-secret
   - name: permission-rbac
-    run: ./kigumi-plugins/permission-rbac/bin/permission-rbac
+    run: bin/permission-rbac
     trustRoot: true
     config:
       sources:
         - files: {dir: /etc/kigumi/policies}
   - name: catalog
-    run: ./kigumi-plugins/catalog/bin/catalog
+    run: bin/catalog
     trustRoot: true
   - name: catalog-source-git
-    run: ./kigumi-plugins/catalog-source-git/bin/catalog-source-git
+    run: bin/catalog-source-git
     config:
       url: https://git.example.com/platform/catalog.git
   - name: workflows
-    run: ./kigumi-plugins/workflows/bin/workflows
+    run: bin/workflows
   - name: workflow-dagu
-    run: ./kigumi-plugins/workflow-dagu/bin/workflow-dagu
+    run: bin/workflow-dagu
     config:
       url: https://dagu.example.com
       tokenFile: /etc/kigumi/dagu-token
@@ -216,12 +216,19 @@ plugins:
     <h2>Try it on your machine</h2>
     <p>The demo has every plugin, sample data and test users. You need Go, git and curl. The first run takes a few minutes.</p>
     <p>Open <code>http://127.0.0.1:8080</code> and sign in as <code>alice</code> with the password <code>alicepass</code>.</p>
-    <p class="more"><a href="/docs/examples/demo/">Demo guide</a> <a href="/docs/kubernetes/">Run it on Kubernetes</a></p>
+    <p class="more"><a href="/docs/examples/demo/">Demo guide</a> <a href="/docs/getting-started/">Build your own portal</a></p>
   </div>
+  <div class="commands">
+<p>The demo</p>
 <pre tabindex="0" aria-label="Commands that start the demo"><code>git clone https://kigumi.sadman.xyz/kigumi
 git clone https://kigumi.sadman.xyz/kigumi-plugins
 cd kigumi
 make demo</code></pre>
+<p>Or on your cluster, with <a href="/docs/kubernetes/">Helm</a></p>
+<pre tabindex="0" aria-label="Command that installs kigumi on Kubernetes"><code>helm install kigumi --devel \
+  oci://ghcr.io/kigumi-platform/charts/kigumi \
+  -n kigumi --create-namespace</code></pre>
+  </div>
 </section>
 </main>
 

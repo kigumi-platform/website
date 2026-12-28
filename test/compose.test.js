@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
@@ -26,7 +26,8 @@ const built = existsSync(kigumi) && existsSync(join(plugins, "catalog/bin/plugin
 test("kigumi accepts every config the page can write", { skip: !process.env.CI && !built && "kigumi is not built" }, async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "compose-"));
   t.after(() => rmSync(dir, { recursive: true }));
-  symlinkSync(plugins, join(dir, "kigumi-plugins"));
+  // Each plugin where it was built, next to the manifest kigumi checks its config with.
+  const local = (yaml) => yaml.replace(/run: bin\/(\S+)/g, (_, name) => `run: ${plugins}/${name}/bin/${name}`);
   const choices = signIns.flatMap((auth) => sources.flatMap((from) =>
     Array.from({ length: 2 ** extraNames.length }, (_, bits) => ({ auth, from, with: extraNames.filter((_, i) => bits & (1 << i)) }))));
   assert.equal(choices.length, signIns.length * sources.length * 2 ** extraNames.length);
@@ -35,7 +36,7 @@ test("kigumi accepts every config the page can write", { skip: !process.env.CI &
     while (next < choices.length) {
       const n = next++;
       const file = join(dir, `${n}.yml`);
-      writeFileSync(file, compose(choices[n]));
+      writeFileSync(file, local(compose(choices[n])));
       await promisify(execFile)(kigumi, ["validate", "-c", file]).catch((err) => assert.fail(`${JSON.stringify(choices[n])}: ${err.stderr || err.message}`));
     }
   };

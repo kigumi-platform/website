@@ -1,6 +1,6 @@
 // Writes the kigumi.yml for the plugins someone picks on the start page.
 // test/compose.test.js runs kigumi validate on every combination.
-const run = (name) => `  - name: ${name}\n    run: ./kigumi-plugins/${name}/bin/${name}\n`;
+const run = (name) => `  - name: ${name}\n    run: bin/${name}\n`;
 
 const signIn = {
   oidc: run("auth-oidc") + `    trustRoot: true
