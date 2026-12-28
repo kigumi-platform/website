@@ -25,6 +25,17 @@ const extras = {
       url: https://dagu.example.com
       tokenFile: /etc/kigumi/dagu-token
 `,
+  argocd: run("deployments") + run("deployment-source-argocd") + `    config:
+      secretsDir: /etc/kigumi/argocd
+      servers:
+        - id: prod
+          url: https://argocd.example.com
+          read: {source: token, token: {file: prod}}
+      apps:
+        - match: {kinds: [instance]}
+          app: "{name}"
+          projects: ["{spec.owner|name}"]
+`,
   email: run("notifications") + run("notify-email") + `    config:
       from: kigumi <kigumi@example.com>
       smtp:
