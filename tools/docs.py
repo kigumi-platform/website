@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -34,7 +35,7 @@ TABS = {
     "Plugins": {"kigumi-plugins": ["*"]},
     "Run it": {"kigumi": ["Configuration", "Operations", "Troubleshooting"]},
     "Write plugins": {"kigumi": ["Writing plugins"], "kigumi-plugins": ["Writing plugins"]},
-    "Reference": {"kigumi": ["Reference", "Writing docs", "Contributing", "Security"]},
+    "Reference": {"kigumi": ["Reference", "Changelog", "Writing docs", "Contributing", "Security"]},
 }
 # The names of entries that would say too little in the joint menu.
 RENAME = {("kigumi", "Overview"): "Introduction", ("kigumi-plugins", "Overview"): "All plugins"}
@@ -140,6 +141,45 @@ def heading_id(line):
     return f"{line} {{#{slug}}}"
 
 
+CHANGELOG = "CHANGELOG.md"
+VERSION = re.compile(r"^## (v\S+) - (\d{4}-\d\d-\d\d)$", re.M)
+CHANGELOG_HEAD = """# Changelog
+
+What changed in each version, newest first. kigumi core and its plugins are released together, with the same version.
+
+**Before you upgrade,** read "Action needed" in every version after yours. Until v0.1.0, any version can change config and contracts.
+"""
+
+
+def versions(text):
+    """A changelog's parts by version: the day, and the text."""
+    pieces = VERSION.split(text)[1:]
+    return {v: (day, body.strip()) for v, day, body in zip(pieces[::3], pieces[1::3], pieces[2::3])}
+
+
+def joint_changelog(texts):
+    """One changelog from those of the repositories, each version once. texts
+    has them by the name each is shown under. Added, Fixed and so on are no
+    headings here: the page's contents would be mostly those."""
+    parts = {name: versions(text) for name, text in texts.items()}
+    order = list(dict.fromkeys(v for p in parts.values() for v in p))
+
+    def key(v):
+        numbers, _, pre = v[1:].partition("-")
+        # A version without a dash is newer than its pre-releases.
+        return ([int(n) for n in numbers.split(".")], not pre, [(not x.isdigit(), int(x) if x.isdigit() else 0, x) for x in pre.split(".")])
+
+    out = [CHANGELOG_HEAD]
+    for v in sorted(order, key=key, reverse=True):
+        out.append(f"## {v}\n")
+        day = date.fromisoformat(max(p[v][0] for p in parts.values() if v in p))
+        out.append(f"Released on {day.day} {day:%B %Y}.\n")
+        for name, p in parts.items():
+            if v in p:
+                out.append(f"### {name}\n\n" + re.sub(r"^### (.*)$", r"**\1**", p[v][1], flags=re.M) + "\n")
+    return "\n".join(out)
+
+
 LINK = re.compile(r"(!?\[(?:[^\[\]]|\[[^\]]*\])*\]\()([^()\s]+)((?:\s+\"[^\"]*\")?\))")
 
 
@@ -152,9 +192,14 @@ class Book:
         for repo, d in dirs.items():
             self.menus[repo] = yaml.safe_load((d / "mkdocs.yml").read_text())["nav"]
         self.pages = {(repo, p): address(repo, p) for repo in dirs for p in menu_pages(self.menus[repo])}
+        # Both changelogs are one page, in kigumi's place in the menu.
+        for repo in dirs:
+            if (repo, CHANGELOG) in self.pages:
+                self.pages[repo, CHANGELOG] = "changelog.md"
+        self.menus["kigumi-plugins"] = [i for i in self.menus["kigumi-plugins"] if CHANGELOG not in menu_pages([i])]
         seen = {}
         for source, page in self.pages.items():
-            if page in seen:
+            if page in seen and source[1] != CHANGELOG:
                 sys.exit(f"docs: {source} and {seen[page]} are both {page}")
             seen[page] = source
 
@@ -186,6 +231,7 @@ class Book:
         return posixpath.relpath(page, posixpath.dirname(self.pages[repo, source]) or ".")
 
     def write(self, docs):
+        changelogs = {}
         for (repo, source), page in self.pages.items():
             text = (self.dirs[repo] / source).read_text()
             # A README's logo is for GitHub: the site has it in the bar.
@@ -201,6 +247,9 @@ class Book:
                 else:
                     line = LINK.sub(lambda m: m[1] + self.link(repo, source, m[2]) + m[3], heading_id(line))
                 parts.append(line)
+            if source == CHANGELOG:
+                changelogs["kigumi core" if repo == "kigumi" else "Plugins"] = "\n".join(parts)
+                parts = [joint_changelog(changelogs)]
             edit = f"{GITHUB}/{repo}/blob/main/{source}"
             target = docs / page
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -245,4 +294,5 @@ def main():
     print(f"docs: {len(book.pages)} pages")
 
 
-main()
+if __name__ == "__main__":
+    main()

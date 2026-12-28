@@ -7,7 +7,7 @@ The site at https://kigumi.sadman.xyz. It runs on Cloudflare Workers.
 | `public/` | The start page, its images and fonts |
 | `docs/` | How the docs look. Their text is in the `kigumi` and `kigumi-plugins` repositories |
 | `tools/build.sh` | Builds everything into `dist/`, which is what gets served |
-| `tools/docs.py` | Joins the docs of both repositories under one menu |
+| `tools/docs.py` | Joins the docs of both repositories under one menu, and their changelogs on one page |
 | `tools/page.mjs` | Writes the drawing and the sample config into the start page |
 | `tools/release.js` | Finds the release the site online is about |
 | `src/modules.js` | Where each Go module is, for `go get` |
