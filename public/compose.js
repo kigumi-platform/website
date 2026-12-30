@@ -46,14 +46,26 @@ const extras = {
   apis: run("catalog-api-docs"),
   calendar: run("calendar"),
   scorecards: run("scorecards"),
+  endOfLife: run("registry") + `    config:
+      secretsDir: /etc/kigumi/registry
+      registries:
+        - id: harbor
+          type: harbor
+          host: harbor.example.com
+          read: {source: token, token: {file: harbor-read, username: robot$kigumi}}
+` + run("end-of-life"),
   audit: run("audit"),
 };
+
+// The kinds these plugins add, for the catalog to know them.
+const kinds = { scorecards: "scorecards", endOfLife: "end-of-life" };
 
 export const signIns = Object.keys(signIn);
 export const sources = Object.keys(source);
 export const extraNames = Object.keys(extras);
 
 export function compose({ auth, from, with: picked }) {
+  const schemas = Object.keys(kinds).filter((n) => picked.includes(n)).map((n) => `/etc/kigumi/schemas/${kinds[n]}`);
   return `apiVersion: kigumi/v1
 
 server:
@@ -68,5 +80,5 @@ ${run("ui-shell")}${signIn[auth]}${run("permission-rbac")}    trustRoot: true
       sources:
         - files: {dir: /etc/kigumi/policies}
 ${run("catalog")}    trustRoot: true
-${picked.includes("scorecards") ? "    config:\n      extraKindSchemas: [/etc/kigumi/schemas/scorecards]\n" : ""}${source[from]}${extraNames.filter((n) => picked.includes(n)).map((n) => extras[n]).join("")}`;
+${schemas.length ? `    config:\n      extraKindSchemas: [${schemas.join(", ")}]\n` : ""}${source[from]}${extraNames.filter((n) => picked.includes(n)).map((n) => extras[n]).join("")}`;
 }

@@ -100,7 +100,7 @@ html:not(.js) .key { display: none; }
 
 .shows { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 2rem; }
 .shot { margin: 0; }
-.shot.wide { grid-column: 1 / -1; }
+.shot.wide, .shot:last-child:nth-child(even) { grid-column: 1 / -1; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
 .shot figcaption { margin-top: .9rem; color: var(--soft); }
 .shot strong { color: var(--ink); }
