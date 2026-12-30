@@ -45,6 +45,7 @@ const extras = {
 `,
   apis: run("catalog-api-docs"),
   calendar: run("calendar"),
+  scorecards: run("scorecards"),
   audit: run("audit"),
 };
 
@@ -67,5 +68,5 @@ ${run("ui-shell")}${signIn[auth]}${run("permission-rbac")}    trustRoot: true
       sources:
         - files: {dir: /etc/kigumi/policies}
 ${run("catalog")}    trustRoot: true
-${source[from]}${extraNames.filter((n) => picked.includes(n)).map((n) => extras[n]).join("")}`;
+${picked.includes("scorecards") ? "    config:\n      extraKindSchemas: [/etc/kigumi/schemas/scorecards]\n" : ""}${source[from]}${extraNames.filter((n) => picked.includes(n)).map((n) => extras[n]).join("")}`;
 }
