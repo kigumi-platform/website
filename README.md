@@ -8,6 +8,8 @@ The site at https://kigumi.sadman.xyz. It runs on Cloudflare Workers.
 | `docs/` | How the docs look. Their text is in the `kigumi` and `kigumi-plugins` repositories |
 | `tools/build.sh` | Builds everything into `dist/`, which is what gets served |
 | `tools/docs.py` | Joins the docs of both repositories under one menu, and their changelogs on one page |
+| `tools/apis.py` | Makes a page for each OpenAPI file of both repositories. `docs/assets/api.js` shows it with the portal's viewer |
+| `docs/assets/search.js` | Keeps the docs' search open for the page it was opened on, when the reader goes back |
 | `tools/page.mjs` | Writes the drawing and the sample config into the start page |
 | `tools/release.js` | Finds the release the site online is about |
 | `src/modules.js` | Where each Go module is, for `go get` |

@@ -4,11 +4,39 @@
 @font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
 :root { --md-text-font: Inter; --md-code-font: "JetBrains Mono"; }
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #2457c5; --md-accent-fg-color: #2457c5; --md-typeset-a-color: #2457c5;
+  --md-primary-fg-color: #2457c5; --md-accent-fg-color: #2457c5; --md-typeset-a-color: #2457c5; --md-typeset-mark-color: #ffe49a;
 }
 [data-md-color-scheme="slate"] {
-  --md-default-bg-color: #0e131d; --md-primary-fg-color: #7ea6f4; --md-accent-fg-color: #7ea6f4; --md-typeset-a-color: #7ea6f4;
+  --md-default-bg-color: #0e131d; --md-primary-fg-color: #7ea6f4; --md-accent-fg-color: #7ea6f4; --md-typeset-a-color: #7ea6f4; --md-typeset-mark-color: #f2b84b52;
 }
+.md-typeset mark { border-radius: 2px; }
 .md-typeset h1, .md-typeset h2, .md-header__title { font-family: Bricolage, Inter, sans-serif; letter-spacing: -.02em; }
 .md-typeset h1 { font-weight: 700; color: inherit; }
 .md-typeset h2 { font-weight: 650; }
+/* The theme keeps room here for a link to one repository, and there are two. */
+.md-header__source { display: none !important; }
+.md-header__inner { padding-top: .35rem; padding-bottom: .35rem; }
+@media screen and (min-width: 60em) { .md-search__button { width: 14rem; } }
+
+/* The API pages' viewer, in the docs' fonts and colours. Its selectors
+   outrank the viewer's own, which come later. */
+html body.light-mode, html body.dark-mode, html body .light-mode, html body .dark-mode {
+  --scalar-font: var(--md-text-font), sans-serif;
+  --scalar-font-code: var(--md-code-font), monospace;
+  --scalar-color-1: var(--md-default-fg-color);
+  --scalar-color-2: var(--md-default-fg-color--light);
+  --scalar-color-3: var(--md-default-fg-color--light);
+  --scalar-color-accent: var(--md-accent-fg-color);
+  --scalar-background-1: var(--md-default-bg-color);
+  --scalar-background-2: var(--md-code-bg-color);
+  --scalar-background-3: var(--md-default-fg-color--lightest);
+  --scalar-border-color: var(--md-default-fg-color--lightest);
+  --scalar-custom-header-height: 3rem;
+}
+/* The page has the title and the description. */
+.api .introduction-section { display: none; }
+/* Its menu bar on phones, which is empty without a sidebar. */
+.api .t-doc__header { display: none; }
+.api .section { scroll-margin-top: 3.2rem; }
+/* Scalar's links to its hosted products have no setting. */
+.api .explore-scalar-card, .api .generate-sdk-button, .api .selected-client-action { display: none !important; }
