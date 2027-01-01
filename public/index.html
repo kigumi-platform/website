@@ -85,14 +85,21 @@ try {
   <figure class="shot wide" data-tab="Service pages">
     <picture>
       <source srcset="/images/service-dark.webp" media="(prefers-color-scheme: dark)">
-      <img src="/images/service-light.webp" width="1800" height="1125" alt="The page of a service named receipts. A badge marks it as out of support, its scorecards show Gold for Production ready and A for Documentation, and tabs lead to its instances, deployments, workflows, runs and docs.">
+      <img src="/images/service-light.webp" width="1800" height="1125" alt="The page of a service named receipts. Badges mark it as out of support and with a security problem to fix now. Its scorecards show Gold for Production ready and F for Code quality, and tabs lead to its instances, deployments, workflows, runs and docs.">
     </picture>
     <figcaption><strong>One page for each service.</strong> Its scorecards, deployments, workflows and docs. Plugins add the cards and tabs.</figcaption>
+  </figure>
+  <figure class="shot" data-tab="Security">
+    <picture>
+      <source srcset="/images/security-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="/images/security-light.webp" width="1800" height="1125" loading="lazy" alt="The Security page. There are 8 problems to fix, 3 of them now. A chart shows fewer problems than two months ago, and a list starts with the service receipts, which has until January 8.">
+    </picture>
+    <figcaption><strong>Fix what matters first.</strong> What all your scanners found, in one list, with a day to fix it by.</figcaption>
   </figure>
   <figure class="shot" data-tab="End of life">
     <picture>
       <source srcset="/images/end-of-life-dark.webp" media="(prefers-color-scheme: dark)">
-      <img src="/images/end-of-life-light.webp" width="1800" height="1125" loading="lazy" alt="The End of life page. One entity runs software that is out of support and two have software whose support ends soon. A list shows Node.js 20, Node.js 22 and PostgreSQL 14 with their last days and the version to move to.">
+      <img src="/images/end-of-life-light.webp" width="1800" height="1125" loading="lazy" alt="The End of life page. One service runs software that is out of support and two have software whose support ends soon. A chart shows this over time, and a list has Node.js 20 and Node.js 22 with their last days and the version to move to.">
     </picture>
     <figcaption><strong>No surprise when support ends.</strong> Which services run old software, and how long they have left.</figcaption>
   </figure>
@@ -106,9 +113,9 @@ try {
   <figure class="shot" data-tab="Calendar">
     <picture>
       <source srcset="/images/calendar-dark.webp" media="(prefers-color-scheme: dark)">
-      <img src="/images/calendar-light.webp" width="1800" height="1125" loading="lazy" alt="A month in the calendar, with maintenance, a holiday, a year-end change freeze and the last day of support for Node.js 20.">
+      <img src="/images/calendar-light.webp" width="1800" height="1125" loading="lazy" alt="A month in the calendar, with maintenance, holidays, a year-end change freeze and the days to fix security problems by.">
     </picture>
-    <figcaption><strong>Everyone sees the freeze coming.</strong> Maintenance, holidays, freezes and the last day of support for your software, in one calendar.</figcaption>
+    <figcaption><strong>Everyone sees the freeze coming.</strong> Maintenance, holidays, freezes, and when software has to be fixed or replaced, in one calendar.</figcaption>
   </figure>
 </section>
 
@@ -120,6 +127,7 @@ try {
     <div><dt><a href="/docs/plugins/deployments/">Follow deployments</a></dt><dd>Which version runs in each environment, and what changed.</dd></div>
     <div><dt><a href="/docs/plugins/scorecards/">Raise the standard</a></dt><dd>Scorecards show what each service still needs, such as before it goes to production.</dd></div>
     <div><dt><a href="/docs/plugins/end-of-life/">Retire old software</a></dt><dd>See which services run versions that are out of support. Teams hear about it before that happens.</dd></div>
+    <div><dt><a href="/docs/plugins/security/">Fix what matters first</a></dt><dd>Your scanners' findings in one list, with what attackers use on top and a day to fix it by.</dd></div>
     <div><dt><a href="/docs/plugins/docs/">Read the docs</a></dt><dd>Next to the service they describe, with API docs you can call.</dd></div>
     <div><dt><a href="/docs/plugins/calendar/">Plan ahead</a></dt><dd>Maintenance, holidays and change freezes in one calendar.</dd></div>
     <div><dt><a href="/docs/plugins/notifications/">Hear about it</a></dt><dd>In the portal, by email or through a webhook. Each person chooses.</dd></div>
@@ -152,6 +160,7 @@ try {
       <label><input type="checkbox" name="with" value="calendar"><span>Calendar<small>calendar</small></span></label>
       <label><input type="checkbox" name="with" value="scorecards"><span>Scorecards<small>scorecards</small></span></label>
       <label><input type="checkbox" name="with" value="endOfLife"><span>End of life<small>end-of-life, registry</small></span></label>
+      <label><input type="checkbox" name="with" value="security"><span>Security<small>security, scan-upload</small></span></label>
       <label><input type="checkbox" name="with" value="audit"><span>Audit trail<small>audit</small></span></label>
     </fieldset>
   </form>
