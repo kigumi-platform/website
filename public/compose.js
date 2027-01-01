@@ -54,11 +54,12 @@ const extras = {
           host: harbor.example.com
           read: {source: token, token: {file: harbor-read, username: robot$kigumi}}
 ` + run("end-of-life"),
+  security: run("scan-upload") + run("security"),
   audit: run("audit"),
 };
 
 // The kinds these plugins add, for the catalog to know them.
-const kinds = { scorecards: "scorecards", endOfLife: "end-of-life" };
+const kinds = { scorecards: "scorecards", endOfLife: "end-of-life", security: "security" };
 
 export const signIns = Object.keys(signIn);
 export const sources = Object.keys(source);
