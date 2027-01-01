@@ -7,6 +7,7 @@ configuration with one menu made from both repositories' mkdocs.yml.
 
 Usage: tools/docs.py KIGUMI_DIR PLUGINS_DIR
 """
+import json
 import os
 import posixpath
 import re
@@ -17,6 +18,8 @@ from datetime import date
 from pathlib import Path
 
 import yaml
+
+import apis
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build"
@@ -34,11 +37,18 @@ TABS = {
     },
     "Plugins": {"kigumi-plugins": ["*"]},
     "Run it": {"kigumi": ["Configuration", "Operations", "Troubleshooting"]},
-    "Write plugins": {"kigumi": ["Writing plugins"], "kigumi-plugins": ["Writing plugins"]},
-    "Reference": {"kigumi": ["Reference", "Changelog", "Writing docs", "Contributing", "Security"]},
+    "Write plugins": {"kigumi": ["Writing plugins"], "kigumi-plugins": ["Go SDK"]},
+    "Reference": {"kigumi": ["Reference"]},
+    "Project": {"kigumi": ["Changelog", "Contributing", "Writing docs", "Security"], "kigumi-plugins": ["Contributing", "Security"]},
 }
+# These groups are not in the menu: their pages are right in the tab.
+FLAT = {"Writing plugins", "Reference"}
+# Where a tab has groups, each page is in one: a page between them looks like
+# it lost its heading. These are the groups for pages that have none.
+LOOSE = {"Start": "Learn kigumi", "Plugins": "Guides", "Run it": "Operations", "Write plugins": "Guide", "Reference": "General"}
 # The names of entries that would say too little in the joint menu.
-RENAME = {("kigumi", "Overview"): "Introduction", ("kigumi-plugins", "Overview"): "All plugins"}
+RENAME = {("kigumi", "Overview"): "Introduction", ("kigumi-plugins", "Overview"): "All plugins",
+          ("kigumi-plugins", "Contributing"): "Contributing plugins", ("kigumi-plugins", "Security"): "Security of plugins"}
 
 
 def address(repo, path):
@@ -189,6 +199,7 @@ class Book:
         self.files = {repo: tracked(d) for repo, d in dirs.items()}
         self.menus = {}
         self.problems = []
+        self.apis = apis.find(dirs, self.files)
         for repo, d in dirs.items():
             self.menus[repo] = yaml.safe_load((d / "mkdocs.yml").read_text())["nav"]
         self.pages = {(repo, p): address(repo, p) for repo in dirs for p in menu_pages(self.menus[repo])}
@@ -197,6 +208,8 @@ class Book:
             if (repo, CHANGELOG) in self.pages:
                 self.pages[repo, CHANGELOG] = "changelog.md"
         self.menus["kigumi-plugins"] = [i for i in self.menus["kigumi-plugins"] if CHANGELOG not in menu_pages([i])]
+        # An OpenAPI file has a page, so links to it lead there.
+        self.pages.update({(a.repo, a.path): a.page for a in self.apis})
         seen = {}
         for source, page in self.pages.items():
             if page in seen and source[1] != CHANGELOG:
@@ -232,7 +245,10 @@ class Book:
 
     def write(self, docs):
         changelogs = {}
+        documents = {(a.repo, a.path) for a in self.apis}
         for (repo, source), page in self.pages.items():
+            if (repo, source) in documents:
+                continue
             text = (self.dirs[repo] / source).read_text()
             # A README's logo is for GitHub: the site has it in the bar.
             text = re.sub(r"\A<img [^>]*logo\.svg[^>]*>\n+", "", text)
@@ -250,10 +266,30 @@ class Book:
             if source == CHANGELOG:
                 changelogs["kigumi core" if repo == "kigumi" else "Plugins"] = "\n".join(parts)
                 parts = [joint_changelog(changelogs)]
+            api = next((a for a in self.apis if a.group == "plugin" and repo == a.repo and source == f"{a.name}/README.md"), None)
+            if api:
+                parts.append(f"\n## All endpoints\n\nEvery request this plugin answers is in the [{api.title}]({self.relative(repo, source, api.page)}).\n")
             edit = f"{GITHUB}/{repo}/blob/main/{source}"
             target = docs / page
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(f"---\nsource: {edit}\n---\n\n" + for_python_markdown("\n".join(parts)))
+            text = "\n".join(parts)
+            target.write_text(f"---\nsource: {edit}\ntitle: {json.dumps(heading(text))}\n---\n\n" + for_python_markdown(text))
+        self.write_apis(docs)
+
+    def write_apis(self, docs):
+        for a in self.apis:
+            target = docs / a.page
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source = f"{GITHUB}/{a.repo}/blob/{REF}/{a.path}"
+
+            def link(page):
+                if page not in self.pages.values():
+                    self.problems.append(f"{a.page}: {page} is not there")
+                return posixpath.relpath(page, posixpath.dirname(a.page))
+
+            target.write_text(f"---\nhide: [toc]\ntitle: {json.dumps(a.title)}\n---\n\n" + a.page_text(link, source))
+            (docs / a.file).write_text(json.dumps(a.shown(), default=str))
+        (docs / "api" / "index.md").write_text("---\ntitle: API\n---\n\n" + apis.overview(self.apis))
 
     def menu(self):
         left = {repo: {next(iter(i)): i for i in nav} for repo, nav in self.menus.items()}
@@ -266,17 +302,46 @@ class Book:
                     titles = [t for t in left[repo] if t not in kept]
                 for title in titles:
                     if title not in left[repo]:
-                        continue
+                        sys.exit(f"docs: {repo}'s menu has no {title}, which is in the tab {tab}: see TABS in tools/docs.py")
                     value = next(iter(move_menu(repo, [left[repo].pop(title)])[0].values()))
-                    if isinstance(value, list) and len(titles) == 1:
+                    if isinstance(value, list) and title in FLAT:
                         entries += value
                     else:
                         entries.append({RENAME.get((repo, title), title): value})
-            tabs.append({tab: entries})
+            if tab == "Reference":
+                entries.append(apis.menu(self.apis))
+            tabs.append({tab: grouped(tab, entries)})
         for repo, rest in left.items():
             if rest:
                 sys.exit(f"docs: {repo}'s menu has {', '.join(rest)}, which is in no tab: see TABS in tools/docs.py")
         return tabs
+
+
+def heading(text):
+    """A page's own title, for the browser's tab: in the menu many are "Overview"."""
+    title = re.search(r"^# (.+)$", text, re.M)
+    if not title:
+        sys.exit(f"docs: a page has no title: {text[:60]!r}")
+    return re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", title[1]).replace("`", "").strip()
+
+
+def grouped(tab, entries):
+    """entries of a tab, with its loose pages in the group LOOSE names."""
+    is_group = lambda entry: isinstance(next(iter(entry.values())), list)
+    groups = [e for e in entries if is_group(e)]
+    loose = [e for e in entries if not is_group(e)]
+    if not groups or not loose:
+        return entries
+    if tab not in LOOSE:
+        sys.exit(f"docs: the tab {tab} has pages in no group: see LOOSE in tools/docs.py")
+    name = LOOSE[tab]
+    for group in groups:
+        if name in group:
+            # Before the group's own pages when they came before it, such as an overview.
+            first = entries.index(loose[0]) < entries.index(group)
+            group[name] = loose + group[name] if first else group[name] + loose
+            return groups
+    return [{name: loose}, *groups]
 
 
 def main():

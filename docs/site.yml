@@ -31,6 +31,7 @@ theme:
 extra:
   homepage: https://kigumi.sadman.xyz/
 extra_css: [assets/kigumi.css]
+extra_javascript: [assets/api.js, assets/search.js]
 markdown_extensions:
   - admonition
   - attr_list
